@@ -59,7 +59,7 @@
   };
   row($("facts"), "일시", C.date ? `${day(C.date)} ${C.start} ~ ${C.end}` : "날짜 추후 안내");
   row($("facts"), "장소", C.place);
-  row($("facts"), "마감", C.applyUntil && `${day(C.applyUntil)}까지, 선착순`);
+  row($("facts"), "마감", [C.capacity && `선착순 ${C.capacity}명`, C.applyUntil && `늦어도 ${day(C.applyUntil).replace(/^\d+\. /, "")}까지`].filter(Boolean).join(", "));
 
   const closed = () => C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime());
   const showClosed = () => { $("form").hidden = true; $("closed").hidden = false; };

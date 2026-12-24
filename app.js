@@ -42,6 +42,7 @@
   fact("일시", dateText, `${C.start} ~ ${C.end} (접수 ${C.doors})`);
   fact("장소", C.place);
   fact("대상", C.target);
+  fact("모집", C.capacity && `선착순 ${C.capacity}명`);
   fact("제공", C.gift);
 
   // 프로그램

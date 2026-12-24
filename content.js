@@ -21,6 +21,8 @@ window.CONTENT = {
   formReady: false,
   // 신청서가 전달되는 구글폼
   formId: "1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA",
+  // 모집 인원 (화면에 "선착순 150명"으로 표시. 인원이 차도 자동으로 닫히지 않으니 아래 applyClosed를 true로)
+  capacity: 150,
   // 신청 마감일(그날 밤 12시까지). 선착순으로 일찍 마감되면 applyClosed를 true로 바꾸세요
   applyUntil: "2027-01-27",
   applyClosed: false,
