@@ -112,3 +112,32 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
  th,td{padding:12px 8px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* 참가 신청 페이지 */
+.applypage{background:var(--sky)}
+.apply{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(28px,4vw,56px)}
+.intro{position:sticky;top:110px}.intro h1{font-size:clamp(38px,4.6vw,60px)}
+.intro .name{font-size:clamp(26px,3vw,38px)}
+.intro dl,.state dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:20px}.intro dt,.state dt{font-weight:700;color:var(--blue)}.intro dd{font-weight:500}.state dd{overflow-wrap:anywhere}
+.intro img{width:min(300px,80%);margin-top:26px}
+.sheet{background:#fff;border:var(--line);border-radius:10px 10px 22px 22px;box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,3vw,38px)}
+.sheethead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:16px;border-bottom:var(--line)}
+.sheethead h2{font-size:34px}
+.field{margin:26px 0 0;padding:0;border:0}
+.field>label,.field legend,.agree h3{display:block;padding:0;font:21px/1.35 Jua,"Noto Sans KR",sans-serif}
+.hint{font-size:15px}
+.field input:not([type=radio],[type=checkbox]),.field select{display:block;width:100%;min-height:54px;margin-top:8px;padding:8px 16px;font:500 17px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px}
+.field input::placeholder{color:#66718a}
+.field [data-bad]{border-color:#c9302a!important}
+.err{color:#c9302a;font-weight:700;font-size:15px}.err:not(:empty){margin-top:6px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.picks label{position:relative;cursor:pointer}.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.picks span{display:block;height:100%;padding:14px 12px;text-align:center;font-size:15px;border:2px solid var(--ink);border-radius:14px}.picks b{display:block;font:20px/1.4 Jua,"Noto Sans KR",sans-serif}
+.picks input:checked+span{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}.picks input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+#who[data-bad] .picks span{border-color:#c9302a}
+.agree{padding-top:22px;border-top:1px solid #b9cbe0}.agree p:not(.err){margin-top:8px;font-size:15px}
+.agree .check{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;cursor:pointer}.check input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
+#send{width:100%;min-height:62px;margin-top:20px;font-size:24px}#send:disabled{opacity:.6;cursor:wait}#send~.hint{margin-top:14px;text-align:center}
+.state{outline:0}.state a[href^="tel"]{white-space:nowrap}.state>p{margin-top:16px}.state dl{padding:18px 0;border-block:1px solid #b9cbe0}
+@media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr);gap:20px}.intro{position:static;text-align:center}.intro dl{justify-content:center;grid-template-columns:auto auto;text-align:left}.intro img{width:150px;margin:18px auto -20px}}
+@media(max-width:480px){.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}}

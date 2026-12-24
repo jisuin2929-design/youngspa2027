@@ -15,7 +15,15 @@ window.CONTENT = {
   host: "지수인 청년약사이사", // 사회
 
   // 링크
+  // 신청 버튼 주소. 신청 페이지를 쓰려면 "apply.html", 구글폼을 바로 열려면 구글폼 주소
   applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA/viewform",
+  // 구글폼에서 로그인 없이 응답을 받도록 바꾼 뒤 true로 바꾸세요. false면 apply.html에서 신청을 보내지 않습니다
+  formReady: false,
+  // 신청서가 전달되는 구글폼
+  formId: "1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA",
+  // 신청 마감일(그날 밤 12시까지). 선착순으로 일찍 마감되면 applyClosed를 true로 바꾸세요
+  applyUntil: "2027-01-27",
+  applyClosed: false,
   // 세미나 오픈채팅방 (당일 Q&A, 행사 진행)
   chatUrl: "https://open.kakao.com/o/g8HoxAdi",
 

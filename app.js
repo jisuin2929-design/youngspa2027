@@ -26,7 +26,9 @@
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = C[a.dataset.link];
     if (!url || (a.dataset.link === "applyUrl" && over)) { a.hidden = true; return; }
-    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.href = url;
+    if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+    if (a.dataset.link === "applyUrl" && (C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()))) a.textContent = "신청 마감";
   });
 
   // 약봉투
