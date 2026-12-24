@@ -167,21 +167,4 @@
   $("kakao").href = `https://map.kakao.com/?q=${q}`;
   $("tel").textContent = C.tel;
   $("tel").href = "tel:" + C.tel.replace(/\D/g, "");
-
-  // 메뉴 방식: 주소 뒤에 ?pages 또는 ?scroll을 붙이면 설정과 상관없이 비교해 볼 수 있음
-  const mode = /[?&](pages|scroll)\b/.exec(location.search);
-  if ((mode ? mode[1] : C.layout) === "pages") {
-    document.documentElement.classList.add("pages");
-    const show = () => {
-      const id = location.hash.slice(1);
-      const view = document.querySelector(`[data-view="${CSS.escape(id)}"]`) ? id : "top";
-      document.querySelectorAll("[data-view]").forEach(n => n.classList.toggle("on", n.dataset.view === view));
-      document.querySelectorAll(".nav nav a").forEach(a => {
-        if (a.hash === "#" + view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      });
-      scrollTo({ top: 0, behavior: "instant" });
-    };
-    addEventListener("hashchange", show);
-    show();
-  }
 }

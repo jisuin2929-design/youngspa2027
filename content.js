@@ -1,9 +1,6 @@
 /* 홈페이지 내용은 이 파일만 고치면 됩니다.
    따옴표 "" 안의 글자를 바꾸고 저장하세요. 비워 두면("") 해당 버튼이나 줄이 숨겨집니다. */
 window.CONTENT = {
-  // 메뉴 방식: "scroll" 한 페이지에서 아래로 이동, "pages" 메뉴마다 다른 페이지로 이동
-  layout: "scroll",
-
   // 날짜: "2027-02-03" 형식. 요일과 D-day는 자동 계산. ""로 비우면 "날짜 추후 안내"로 표시
   date: "2027-02-03",
   doors: "16:00",   // 접수
@@ -19,6 +16,7 @@ window.CONTENT = {
 
   // 링크
   applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA/viewform",
+  // 세미나 오픈채팅방 (당일 Q&A, 행사 진행)
   chatUrl: "https://open.kakao.com/o/g8HoxAdi",
 
   /* 프로그램
