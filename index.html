@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="nav">
@@ -66,12 +66,12 @@
 
 <section class="band two" id="place">
   <div><h2>오시는 길</h2><p class="big" id="pname"></p><p id="paddr"></p>
-    <ul class="ways"><li><b>2호선 방배역 1번 출구</b>서울고등학교 방향 도보 약 7분</li><li><b>3호선 남부터미널역 5번 출구</b>방배역 방향 도보 약 15분</li><li><b>버스</b>350, 461, 641, 4319, 서초22</li></ul>
-    <div class="row"><a class="btn white" id="naver" target="_blank" rel="noopener">네이버 지도</a><a class="btn white" id="kakao" target="_blank" rel="noopener">카카오맵</a></div></div>
-  <figure class="map"><svg viewBox="0 0 400 270" role="img" aria-label="약도: 효령로를 따라 방배역에서 동쪽으로 약 7분, 남부터미널역에서 서쪽으로 약 15분 걸으면 서울고등학교 건너편에 대한약사회관이 있습니다.">
+    <div class="go"><ul class="ways"><li><b>2호선 방배역 1번 출구</b>서울고등학교 방향 도보 약 7분</li><li><b>3호선 남부터미널역 5번 출구</b>방배역 방향 도보 약 15분</li><li><b>버스</b>350, 461, 641, 4319, 서초22</li></ul>
+    <div class="maps"><a class="btn white" id="naver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#03c75a"/><path transform="translate(6 6) scale(.5)" fill="#fff" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg>네이버 지도</a><a class="btn white" id="kakao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path fill="#1a73e8" d="M12 4a6 6 0 0 0-6 6c0 4.2 6 10 6 10s6-5.8 6-10a6 6 0 0 0-6-6z"/><circle cx="12" cy="10" r="2.3" fill="#fff"/></svg>카카오맵</a></div></div></div>
+  <figure class="map"><svg viewBox="0 34 400 236" role="img" aria-label="약도: 효령로를 따라 방배역에서 동쪽으로 약 7분, 남부터미널역에서 서쪽으로 약 15분 걸으면 서울고등학교 건너편에 대한약사회관이 있습니다.">
     <path d="M52 0V270M348 0V270" stroke="#fff" stroke-width="20"/><path d="M0 140H400" stroke="#fff" stroke-width="34"/>
     <path d="M52 140H164M348 140H164" stroke="#f0524b" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
-    <rect x="104" y="26" width="140" height="78" rx="12" fill="#fff" stroke="#14213d" stroke-width="3"/><text x="174" y="71">서울고등학교</text>
+    <rect x="121" y="58" width="106" height="36" rx="9" fill="#fff" stroke="#14213d" stroke-width="3"/><text x="174" y="81">서울고등학교</text>
     <path d="M164 142v34" stroke="#f0524b" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
     <rect x="100" y="178" width="148" height="70" rx="12" fill="#fff07a" stroke="#14213d" stroke-width="4"/><text x="174" y="209" class="t">대한약사회관</text><text x="174" y="233">4층 강당</text>
     <g stroke="#14213d" stroke-width="3"><circle cx="52" cy="140" r="19" fill="#00a84d"/><circle cx="348" cy="140" r="19" fill="#ef7c1c"/></g>
@@ -90,7 +90,7 @@
     <li><h3>소통 채널 입장</h3><p>청년약사 소통방, 약사 확인 후 입장</p></li>
   </ol>
   <h3 class="mid">면허증은 이렇게 신청해요</h3>
-  <button class="btn white" type="button" id="licopen" aria-haspopup="dialog">준비물과 신청 방법 보기</button>
+  <button class="btn" type="button" id="licopen" aria-haspopup="dialog">준비물과 신청 방법 보기<span class="tap" aria-hidden="true">👆 클릭!</span></button>
   <div id="licbox">
   <div class="license">
     <div><h4>준비물 3가지</h4>
@@ -182,8 +182,8 @@
   <form id="lockform"><label for="pw">세미나 현장에서 안내받은 암호를 입력해 주세요.</label><input id="pw" type="password" autocomplete="off" required><p id="lockmsg" role="status"></p>
   <div class="row"><button class="btn" id="lockgo">내려받기</button><button class="btn white" type="button" id="lockclose">닫기</button></div></form></dialog>
 <noscript><p class="band">일정을 보려면 자바스크립트를 켜 주세요. 문의 02-581-1001</p></noscript>
-<script src="content.js?v=8"></script>
-<script src="lock.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="content.js?v=9"></script>
+<script src="lock.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

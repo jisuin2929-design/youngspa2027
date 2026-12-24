@@ -68,6 +68,7 @@ details li{padding:10px 0;border-top:1px solid #14213d55}details li span{display
 #lockname{font-size:26px;margin-bottom:12px}#pw{display:block;width:100%;min-height:52px;margin-top:12px;padding:8px 16px;font:18px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:var(--line);border-radius:12px}#lockmsg{min-height:1.6em;margin-top:8px;font-weight:700;color:#c9302a}#lock .row{margin-top:8px}
 .two{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,3.4vw,52px)}
 .ways{margin-top:16px;font-size:14.5px}.ways li+li{margin-top:8px}.ways b{display:block}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:max-content;margin-top:22px}.maps .btn{gap:8px;padding-inline:18px;white-space:nowrap}.maps svg{flex:none;width:22px;height:22px}
 .map{margin:0;width:100%;max-width:520px;justify-self:end}.map svg{display:block;width:100%;background:#cdeaff;border:var(--line);border-radius:22px}
 .map text{font:500 15px "Noto Sans KR",sans-serif;text-anchor:middle;fill:var(--ink)}.map .t{font:21px Jua,sans-serif}.map .s{font-weight:700}.map .n text{font:700 20px "Noto Sans KR",sans-serif;fill:#fff}
 figcaption{margin-top:8px;font-size:13.5px}
@@ -80,7 +81,7 @@ figcaption{margin-top:8px;font-size:13.5px}
 table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:var(--line);border-radius:18px;overflow:hidden;table-layout:fixed}
 th,td{padding:10px 14px;text-align:center;border-top:1px solid #b9cbe0}thead th{background:var(--ink);color:#fff;border:0}th:first-child{width:22%}small{font-size:13.5px;font-weight:400}
 #licslot .license{grid-template-columns:minmax(0,1fr);border:0;border-radius:0}#licslot .license>div{padding:0}#licslot .license>div+div{border:0;border-top:1px solid #b9cbe0;margin-top:14px;padding-top:14px}#licslot :is(.need li+li,dd+dt){margin-top:9px}#licslot h4{margin-bottom:8px}#licslot .btn{margin-top:12px}
-#licopen{display:none}#lic{padding:20px}#licname{font-size:20px;margin-bottom:12px}#licclose{width:100%;margin-top:14px}#licslot .note{margin-top:10px}
+#licopen{display:none}.tap{padding:3px 11px;border-radius:99px;background:var(--coral);color:#fff;font-size:14px;white-space:nowrap;animation:tap 1s ease-in-out infinite alternate}@keyframes tap{to{transform:translateY(-4px)}}#lic{padding:20px}#licname{font-size:20px;margin-bottom:12px}#licclose{width:100%;margin-top:14px}#licslot .note{margin-top:10px}
 .license{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:var(--line);border-radius:18px}.license>div{padding:20px 24px}.license>div+div{border-left:var(--line)}
 h4{margin:0 0 14px;font:400 19px/1.3 Jua,"Noto Sans KR",sans-serif;color:var(--blue)}
 .need li{position:relative;padding-left:40px;font-size:14.5px}.need li+li{margin-top:16px}.need b{display:block;font-size:15.5px}
@@ -140,7 +141,7 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
  .table h3 small{font-size:12px;margin-left:0}
  .table .part{display:flex;justify-content:space-between;align-items:center;padding-block:5px;font-size:14px}.table .part .time{order:1;font-size:12px}.table .part .time i{display:inline;font:inherit;color:inherit}
  .license{grid-template-columns:minmax(0,1fr)}.license>div{padding:22px 20px}.license>div+div{border-left:0;border-top:var(--line)}
- #licopen{display:inline-flex}#start #licbox{display:none}
+ #licopen{display:flex;justify-content:space-between;gap:10px;width:100%;max-width:420px}#start #licbox{display:none}
  .map{justify-self:start}
  .two,.guard,.joinhead,.rooms{grid-template-columns:minmax(0,1fr)}
  .guardtext{padding-bottom:0}.guardart{width:min(300px,78%)}
@@ -169,9 +170,12 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
  .band{padding-block:30px}.guard{padding-bottom:0}.steps li::before{width:34px;height:34px;margin-bottom:8px;font-size:17px}.steps{gap:16px}.steps li{padding-top:12px}
  .files .state{font-size:12.5px}.chat h3{padding:10px 16px}.talks{padding:16px;gap:10px}.talks p{padding:9px 14px}.notice{padding:11px 16px}.chat .btn{margin:0 16px 18px}
  .blister li:nth-child(n){padding:14px 14px;gap:7px 10px}.cap{width:76px;height:36px;box-shadow:0 0 0 5px #dcebf8;margin:5px 0 5px 5px}.cap svg{width:21px;height:21px;margin-left:9px}
+ .go{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}.go .ways{margin-top:0}
+ .maps{grid-template-columns:minmax(0,1fr);width:100%;gap:12px;margin:0}body:not(.applypage) main .maps .btn{gap:5px;padding:4px;font-size:13px}.maps svg{width:18px;height:18px}
+ .rooms{grid-template-columns:1fr 1fr;gap:10px}.chat{border-radius:16px}.chat h3{padding:9px 10px!important;font-size:14.5px!important}.talks{padding:12px 9px!important}.talks p{max-width:96%;padding:8px 10px!important;font-size:12px!important;line-height:1.5}.notice{padding:9px 10px!important;font-size:12px!important;line-height:1.5}body:not(.applypage) main .chat .btn{margin:0 9px 13px;padding:4px;font-size:13.5px}
  .guardart{width:118px}.waves{height:44px;margin-top:-34px;background-size:96px 44px}.waves::before{inset:-12px 0 0;background-size:96px 44px;background-position:48px 0}.guardart .hoof{border-width:2.5px;border-radius:9px}.joinhead img{width:170px}.bagwrap .sheep{width:50%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.tap{animation:none}}
 
 /* 참가 신청 페이지 */
 .applypage{background:var(--sky)}
