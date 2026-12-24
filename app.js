@@ -88,6 +88,13 @@
     $("list").append(li);
   });
 
+  // 면허증 신청 안내: 모바일에서는 버튼을 누르면 같은 내용을 팝업으로 옮겨 보여줌
+  const lic = $("lic"), licbox = $("licbox"), licopen = $("licopen");
+  licopen.onclick = () => { $("licslot").append(licbox); lic.showModal(); lic.scrollTop = 0; };
+  $("licclose").onclick = () => lic.close();
+  lic.addEventListener("click", e => { if (e.target === lic) lic.close(); });
+  lic.addEventListener("close", () => licopen.after(licbox));
+
   // 강의자료: 행사 당일 정해진 시간에만 받기 버튼을 보여줌
   const M = C.materials, at = t => new Date(`${C.date}T${t}:00+09:00`).getTime();
   const phase = !C.date || Date.now() < at(M.from) ? "before" : Date.now() > at(M.to) + 59999 ? "after" : "open";
