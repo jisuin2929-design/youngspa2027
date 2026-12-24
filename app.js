@@ -39,7 +39,7 @@
     if (extra) dd.append(el("br"), extra);
     $("facts").append(el("dt", "", name), dd);
   };
-  fact("일시", dateText, `${C.start} ~ ${C.end} (접수 ${C.doors})`);
+  fact("일시", dateText, `${C.start} ~ ${C.end} (접수 ${C.doors}부터)`);
   fact("장소", C.place);
   fact("대상", C.target);
   fact("모집", C.capacity && `선착순 ${C.capacity}명`);
