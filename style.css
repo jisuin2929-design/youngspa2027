@@ -180,38 +180,38 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
 /* 참가 신청 페이지 */
 .applypage{background:var(--sky)}
 .info{flex:none;min-height:48px;padding:6px 24px;white-space:nowrap}
-.apply{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(28px,4vw,56px)}
-.intro{position:sticky;top:110px}.intro h1{font-size:clamp(38px,4.6vw,60px)}
+.apply{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(18px,2vw,26px) clamp(28px,4vw,48px)}
+.intro{position:sticky;top:88px}.intro h1{font-size:clamp(38px,4.6vw,60px)}
 .intro .name{font-size:clamp(26px,3vw,38px)}
 .intro dl,.state dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:20px}.intro dt,.state dt{font-weight:700;color:var(--blue)}.intro dd{font-weight:500}.state dd{overflow-wrap:anywhere}
 .intro img{width:min(300px,80%);margin-top:26px}
-.sheet{background:#fff;border:var(--line);border-radius:10px 10px 22px 22px;box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,3vw,38px)}
-.sheethead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:16px;border-bottom:var(--line)}
-.sheethead h2{font-size:34px}
-.field{margin:26px 0 0;padding:0;border:0}
-.field>label,.field legend,.agree h3{display:block;padding:0;font:21px/1.35 Jua,"Noto Sans KR",sans-serif}
-.hint{font-size:15px}
-.field input:not([type=radio],[type=checkbox]){display:block;width:100%;min-height:54px;margin-top:8px;padding:8px 16px;font:500 17px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px}
+.sheet{background:#fff;border:var(--line);border-radius:10px 10px 22px 22px;box-shadow:8px 8px 0 var(--ink);padding:clamp(16px,1.6vw,20px) clamp(20px,2.4vw,30px) clamp(20px,2.2vw,26px)}
+.sheethead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:10px;border-bottom:var(--line)}.sheethead p{font-size:14px}
+.sheethead h2{font-size:28px}
+.field{margin:16px 0 0;padding:0;border:0}
+.field>label,.field legend,.agree h3{display:block;padding:0;font:19px/1.35 Jua,"Noto Sans KR",sans-serif}
+.hint{font-size:14px}
+.field input:not([type=radio],[type=checkbox]){display:block;width:100%;min-height:46px;margin-top:6px;padding:6px 14px;font:500 16px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px}
 .field input::placeholder{color:#66718a}
 .field [data-bad]{border-color:#c9302a!important}
-.err{color:#c9302a;font-weight:700;font-size:15px}.err:not(:empty){margin-top:6px}
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.err{color:#c9302a;font-weight:700;font-size:14px}.err:not(:empty){margin-top:6px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
 .picks label{position:relative;cursor:pointer}.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.picks span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:14px 12px;text-align:center;font-size:15px;border:2px solid var(--ink);border-radius:14px}.picks b{display:block;font:20px/1.4 Jua,"Noto Sans KR",sans-serif}
+.picks span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:9px 10px;text-align:center;font-size:14px;border:2px solid var(--ink);border-radius:14px}.picks b{display:block;font:18px/1.4 Jua,"Noto Sans KR",sans-serif}
 .picks input:checked+span{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}.picks input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
 fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[data-bad] .pickbtn{border-color:#c9302a}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.chips span{display:grid;place-items:center;min-height:48px;padding:6px 4px;text-align:center;font:18px/1.25 Jua,"Noto Sans KR",sans-serif;border:2px solid var(--ink);border-radius:12px}
+.chips span{display:grid;place-items:center;min-height:44px;padding:5px 4px;text-align:center;font:17px/1.25 Jua,"Noto Sans KR",sans-serif;border:2px solid var(--ink);border-radius:12px}
 .chips input:hover+span{background:#e6f4ff}.chips input:checked+span{background:var(--yellow);box-shadow:inset 0 0 0 1px var(--ink)}.chips input:focus-visible+span{outline:3px solid var(--coral);outline-offset:1px}
-.pickbtn{position:relative;width:100%;min-height:54px;margin-top:8px;padding:8px 48px 8px 16px;text-align:left;font:18px Jua,"Noto Sans KR",sans-serif;color:#56617a;background:#fff;border:2px solid var(--ink);border-radius:12px;cursor:pointer}
+.pickbtn{position:relative;width:100%;min-height:46px;margin-top:6px;padding:6px 48px 6px 14px;text-align:left;font:17px Jua,"Noto Sans KR",sans-serif;color:#56617a;background:#fff;border:2px solid var(--ink);border-radius:12px;cursor:pointer}
 .pickbtn.on{color:var(--ink);background:var(--yellow)}
 .pickbtn::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg)}.pickbtn[aria-expanded=true]::after{transform:translateY(-20%) rotate(225deg)}
 .schools{grid-template-columns:repeat(4,1fr);gap:6px;max-height:196px;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:#cdeaff;border:2px solid var(--ink);border-radius:14px}.schools span{min-height:36px;padding:2px;background:#fff;border-width:1.5px;border-radius:9px;font-size:16px}
 #grade .chips{grid-template-columns:repeat(5,1fr);gap:6px}
-.agree{padding-top:22px;border-top:1px solid #b9cbe0}.agree p:not(.err){margin-top:8px;font-size:15px}
-.agree .check{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;cursor:pointer}.check input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
-#send{width:100%;min-height:62px;margin-top:20px;font-size:24px}#send:disabled{opacity:.6;cursor:wait}#send~.hint{margin-top:14px;text-align:center}
+.agree{padding-top:14px;border-top:1px solid #b9cbe0}.agree p:not(.err){margin-top:6px;font-size:14px}
+.agree .check{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:4px;cursor:pointer}.check input{width:24px;height:24px;margin:0;accent-color:var(--blue)}
+#send{width:100%;min-height:54px;margin-top:10px;font-size:21px}#send:disabled{opacity:.6;cursor:wait}#send~.hint{margin-top:14px;text-align:center}
 .state{outline:0}.state a[href^="tel"]{white-space:nowrap}.state>p{margin-top:16px}.state dl{padding:18px 0;border-block:1px solid #b9cbe0}
 @media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr);gap:20px}.intro{position:static;text-align:center}.intro dl{justify-content:center;grid-template-columns:auto auto;text-align:left}.intro img{width:150px;margin:18px auto -20px}}
 @media(max-width:480px){.chips span{font-size:16px}.schools{grid-template-columns:repeat(3,1fr);padding:8px}.schools span{font-size:15px;padding-inline:2px}.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{padding:10px 16px}}
