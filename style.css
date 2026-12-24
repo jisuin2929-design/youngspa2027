@@ -142,10 +142,10 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 .pickbtn{position:relative;width:100%;min-height:54px;margin-top:8px;padding:8px 48px 8px 16px;text-align:left;font:18px Jua,"Noto Sans KR",sans-serif;color:#56617a;background:#fff;border:2px solid var(--ink);border-radius:12px;cursor:pointer}
 .pickbtn.on{color:var(--ink);background:var(--yellow)}
 .pickbtn::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg)}.pickbtn[aria-expanded=true]::after{transform:translateY(-20%) rotate(225deg)}
-.schools{max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding:12px;background:#cdeaff;border:2px solid var(--ink);border-radius:14px}.schools span{background:#fff;border-width:1.5px;font-size:17px}
+.schools{grid-template-columns:repeat(4,1fr);gap:6px;max-height:196px;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:#cdeaff;border:2px solid var(--ink);border-radius:14px}.schools span{min-height:36px;padding:2px;background:#fff;border-width:1.5px;border-radius:9px;font-size:16px}
 .agree{padding-top:22px;border-top:1px solid #b9cbe0}.agree p:not(.err){margin-top:8px;font-size:15px}
 .agree .check{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;cursor:pointer}.check input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
 #send{width:100%;min-height:62px;margin-top:20px;font-size:24px}#send:disabled{opacity:.6;cursor:wait}#send~.hint{margin-top:14px;text-align:center}
 .state{outline:0}.state a[href^="tel"]{white-space:nowrap}.state>p{margin-top:16px}.state dl{padding:18px 0;border-block:1px solid #b9cbe0}
 @media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr);gap:20px}.intro{position:static;text-align:center}.intro dl{justify-content:center;grid-template-columns:auto auto;text-align:left}.intro img{width:150px;margin:18px auto -20px}}
-@media(max-width:480px){.chips span{font-size:16px}.schools{padding:8px}.schools span{font-size:15px;padding-inline:2px}.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}}
+@media(max-width:480px){.chips span{font-size:16px}.schools{grid-template-columns:repeat(3,1fr);padding:8px}.schools span{font-size:15px;padding-inline:2px}.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}}
