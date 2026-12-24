@@ -63,6 +63,7 @@ details li{padding:10px 0;border-top:1px solid #14213d55}details li span{display
 .sub1{margin-top:10px;font-size:18px}
 .six.pair{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.six.pair li{border-color:var(--ink)}.six.pair h3{color:var(--blue)}
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}.rooms>div{border-top:var(--line);padding-top:16px}.rooms h3{font-size:24px}.join .rooms p{margin-top:8px}.rooms .btn{margin-top:18px}
+.made{text-align:right;line-height:1.7}
 .cheer{flex-basis:100%;order:-1;font-size:16px}
 #lockname{font-size:26px;margin-bottom:12px}#pw{display:block;width:100%;min-height:52px;margin-top:12px;padding:8px 16px;font:18px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:var(--line);border-radius:12px}#lockmsg{min-height:1.6em;margin-top:8px;font-weight:700;color:#c9302a}#lock .row{margin-top:8px}
 .two{display:grid;grid-template-columns:1.05fr 1.3fr auto;gap:clamp(24px,3.4vw,52px)}
@@ -152,3 +153,4 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 @media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr);gap:20px}.intro{position:static;text-align:center}.intro dl{justify-content:center;grid-template-columns:auto auto;text-align:left}.intro img{width:150px;margin:18px auto -20px}}
 @media(max-width:480px){.chips span{font-size:16px}.schools{grid-template-columns:repeat(3,1fr);padding:8px}.schools span{font-size:15px;padding-inline:2px}.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{padding:10px 16px}}
 @media(max-width:480px){.applypage .nav .logo{flex:0 1 180px}.applypage .nav .logo img{width:100%;height:auto}.info{min-height:44px;padding:6px 14px;font-size:16px;box-shadow:0 3px 0 var(--ink)}}
+@media(max-width:860px){.made{text-align:left}}
