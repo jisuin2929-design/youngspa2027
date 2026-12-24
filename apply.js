@@ -106,16 +106,20 @@
   reveal();
 
   let sending = false;
-  // 모든 항목이 채워져야 신청하기 버튼이 켜짐. 버튼 아래에 남은 항목을 알려줌
+  // 모든 항목이 채워져야 신청하기 버튼이 켜짐. 꺼진 상태에서 누르면 비어 있는 첫 칸으로 이동하고 빈칸을 연한 빨강으로 표시
   const NAMES = { name: "성함", phone: "연락처", email: "이메일", who: "해당되는 내용", school: "출신학교", year: "연차", pharmacy: "약국명과 지역", kind: "기타 선택", school2: "학교", grade: "학년", years: "연차", reason: "직접입력", agree: "개인정보 동의" };
   const ready = () => {
     if (sending) return;
     const left = Object.keys(RULES).filter(id => RULES[id]()).map(id => NAMES[id]);
     const text = left.length ? `남은 항목: ${left.join(", ")}` : "";
-    $("send").disabled = !!left.length;
+    $("send").classList.toggle("off", !!left.length);
     if ($("left").textContent !== text) $("left").textContent = text;
   };
-  $("form").addEventListener("input", ready);
+  $("form").addEventListener("input", e => {
+    // 빨갛게 표시된 칸은 올바르게 채우는 즉시 표시를 지움
+    if (RULES[e.target.id] && e.target.hasAttribute("data-bad") && !RULES[e.target.id]()) mark(e.target.id, "");
+    ready();
+  });
   $("form").addEventListener("change", ready);
   addEventListener("pageshow", () => { reveal(); ready(); });
   ready();
@@ -126,7 +130,8 @@
     const bad = Object.keys(RULES).filter(id => !mark(id, RULES[id]()));
     if (bad.length) {
       const first = $(bad[0]);
-      (first.matches("fieldset") ? first.querySelector("button, input") : first).focus();
+      (first.matches("fieldset") ? first.querySelector("button, input") : first).focus({ preventScroll: true });
+      (first.closest(".field") || first).scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       return;
     }
     if (!C.formReady) {

@@ -211,7 +211,7 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 #grade .chips{grid-template-columns:repeat(5,1fr);gap:6px}
 .agree{padding-top:14px;border-top:1px solid #b9cbe0}.agree p:not(.err){margin-top:6px;font-size:14px}
 .agree .check{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:4px;cursor:pointer}.check input{width:24px;height:24px;margin:0;accent-color:var(--blue)}
-#send{width:100%;min-height:54px;margin-top:10px;font-size:21px}#send:disabled{color:#56617a;background:#e3e8ef;border-color:#8c97ab;box-shadow:none;cursor:not-allowed}#left:empty{display:none}#send~.hint{margin-top:14px;text-align:center}
+#send{width:100%;min-height:54px;margin-top:10px;font-size:21px}#send:is(:disabled,.off){color:#56617a;background:#e3e8ef;border-color:#8c97ab;box-shadow:none;cursor:pointer}#send:disabled{cursor:wait}#left:empty{display:none}#send~.hint{margin-top:14px;text-align:center}
 .state{outline:0}.state a[href^="tel"]{white-space:nowrap}.state>p{margin-top:16px}.state dl{padding:18px 0;border-block:1px solid #b9cbe0}
 @media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr);gap:20px}.intro{position:static;text-align:center}.intro dl{justify-content:center;grid-template-columns:auto auto;text-align:left}.intro img{width:150px;margin:18px auto -20px}}
 @media(max-width:480px){.chips span{font-size:16px}.schools{grid-template-columns:repeat(3,1fr);padding:8px}.schools span{font-size:15px;padding-inline:2px}.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{padding:10px 16px}}
@@ -225,3 +225,6 @@ mark{padding:1px 4px;color:#c9302a;font-weight:800;background:linear-gradient(tr
 @media(min-width:350px) and (max-width:480px){.rooms .notice{padding-inline:8px!important;font-size:min(12px,calc((50vw - 47px)/12.7))!important;letter-spacing:-.03em}.notice span{display:block;white-space:nowrap}.notice mark{padding-inline:1px}}
 @media(max-width:860px){footer>:is(p,img){margin-inline:auto}footer>p{flex:1 0 100%;justify-content:center;text-align:center;text-wrap:balance}}
 @media(min-width:861px){.mbr{display:none}}
+/* 비어 있는 칸: 연한 빨강 */
+.field input[data-bad]:not([type=checkbox]),[data-bad] .picks input:not(:checked)+span,[data-bad] .chips:not(.schools) input:not(:checked)+span,[data-bad] .pickbtn:not(.on){background:#ffe9e7}
+.agree:has(.check [data-bad]) .check{padding-inline:12px;margin-left:-12px;background:#ffe9e7;border-radius:10px;box-shadow:inset 0 0 0 2px #c9302a}
