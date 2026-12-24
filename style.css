@@ -220,3 +220,5 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 /* PC: 개인정보 동의 문구가 세 줄에 들어가는 신청서 폭 */
 @media(min-width:1100px){.apply{grid-template-columns:minmax(0,1fr) 670px;gap:40px}}
 @media(min-width:1100px) and (max-width:1299px){.intro h1{font-size:4vw}}
+mark{padding:1px 4px;color:#c9302a;font-weight:800;background:linear-gradient(transparent 55%,var(--yellow) 55%)}
+@media(max-width:860px){.table .solo>div{grid-row:1/3;align-self:center}.who .one b{margin-right:5px}}

@@ -74,6 +74,7 @@
       body.append(more);
     }
     li.append(body);
+    if (!p.speaker) li.classList.add("solo");
     if (p.speaker) {
       const who = el("div", "who");
       if (p.people) p.people.forEach(([name, role]) => {
