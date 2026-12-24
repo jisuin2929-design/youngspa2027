@@ -22,6 +22,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 .hero{background:var(--sky);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,3.5vw,52px)}
 .name{font-size:clamp(20px,2.1vw,27px);line-height:1.35;color:var(--blue);margin-top:18px}.name span{display:inline-block}
 .lead{margin-top:12px;font-size:15.5px;max-width:30em}
+.ask{margin-top:14px;font-size:14px}.ask a{display:inline-block;padding:6px 2px;font-weight:700;text-underline-offset:4px}
 .bagwrap{max-width:410px;width:100%;justify-self:center}
 .sheep{width:62%;margin:0 auto -6px}
 .bag{position:relative;background:#fff;border:var(--line);border-radius:10px 10px 22px 22px;padding:26px 24px 18px;box-shadow:8px 8px 0 var(--ink)}
@@ -62,12 +63,12 @@ details li{padding:10px 0;border-top:1px solid #14213d55}details li span{display
 .quotes li{background:#fff;border:var(--line);border-radius:22px 22px 22px 0;padding:20px 22px}.quotes span{display:block;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--blue)}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:24px}.photos:empty{display:none}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border:var(--line);border-radius:18px}
 .sub1{margin-top:10px;font-size:15.5px}
-.made{text-align:right;line-height:1.7}
+.made{text-align:right;line-height:1.7}.made a{display:inline;font-weight:700}
 .cheer{flex-basis:100%;order:-1;font-size:14.5px}
 #lockname{font-size:26px;margin-bottom:12px}#pw{display:block;width:100%;min-height:52px;margin-top:12px;padding:8px 16px;font:18px "Noto Sans KR",sans-serif;color:var(--ink);background:#fff;border:var(--line);border-radius:12px}#lockmsg{min-height:1.6em;margin-top:8px;font-weight:700;color:#c9302a}#lock .row{margin-top:8px}
-.two{display:grid;grid-template-columns:1.05fr 1.3fr auto;gap:clamp(24px,3.4vw,52px)}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,3.4vw,52px)}
 .ways{margin-top:16px;font-size:14.5px}.ways li+li{margin-top:8px}.ways b{display:block}
-.map{margin:0}.map svg{display:block;width:100%;background:#cdeaff;border:var(--line);border-radius:22px}
+.map{margin:0;width:100%;max-width:520px;justify-self:end}.map svg{display:block;width:100%;background:#cdeaff;border:var(--line);border-radius:22px}
 .map text{font:500 15px "Noto Sans KR",sans-serif;text-anchor:middle;fill:var(--ink)}.map .t{font:21px Jua,sans-serif}.map .s{font-weight:700}.map .n text{font:700 20px "Noto Sans KR",sans-serif;fill:#fff}
 figcaption{margin-top:8px;font-size:13.5px}
 .big{font-size:clamp(20px,2vw,25px);margin-top:12px}.big a{text-decoration:none}
@@ -125,7 +126,7 @@ footer p{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{display:inline-flex;a
 dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);border-radius:22px;padding:28px;color:var(--ink)}dialog::backdrop{background:#14213d99}
 #bioname{font-size:22.5px}#biotext{white-space:pre-line;margin:14px 0 22px}
 
-@media(max-width:1080px){.nav{gap:14px}.nav .logo{flex:none}.nav .logo img{height:28px}.nav nav{gap:14px;font-size:13.5px;white-space:nowrap;overflow-x:auto}.two{grid-template-columns:1fr 1.2fr}}
+@media(max-width:1080px){.nav{gap:14px}.nav .logo{flex:none}.nav .logo img{height:28px}.nav nav{gap:14px;font-size:13.5px;white-space:nowrap;overflow-x:auto}}
 @media(max-width:860px){
  .nav nav{display:none}.nav .logo img{height:26px}.nav{gap:12px}
  .hero{grid-template-columns:minmax(0,1fr);gap:26px}.say{text-align:center}.say .row{justify-content:center}.lead{margin-inline:auto}
@@ -136,6 +137,7 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
  .who{margin-top:8px;font-size:15px;line-height:1.55}.who b{display:inline;margin-right:7px;white-space:nowrap}.table .rest{align-items:center}.who .one{margin:0}.table .talk .who{padding-top:8px;border-top:1px dashed #b9cbe0}
  .table .part{display:flex;justify-content:space-between;align-items:center;padding-block:8px}.table .part .time{order:1;font-size:15px}.table .part .time i{display:inline;font:inherit;color:inherit}
  .license{grid-template-columns:minmax(0,1fr)}.license>div{padding:22px 20px}.license>div+div{border-left:0;border-top:var(--line)}
+ .map{justify-self:start}
  .two,.guard,.joinhead,.rooms{grid-template-columns:minmax(0,1fr)}
  .guardtext{padding-bottom:0}.guardart{width:min(300px,78%)}
  .blister{grid-template-columns:repeat(2,1fr)}.blister li:nth-child(n){border-width:0 0 3px}.blister li:nth-child(odd){border-right-width:3px}.blister li:nth-child(n+5){border-bottom-width:0}
