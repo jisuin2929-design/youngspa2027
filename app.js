@@ -62,7 +62,9 @@
     li.append(timeEl(p.time));
     if (p.part) { li.append(el("span", "", p.part)); $("list").append(li); return; }
     const body = el("div");
-    body.append(el("h3", "", p.title));
+    const h = el("h3", "", p.title);
+    if (p.aside) h.append(" ", el("small", "", `(${p.aside})`));
+    body.append(h);
     if (p.desc) body.append(el("p", "", p.desc));
     if (p.bio) {
       const more = el("div", "more"), b = el("button", "", "연자 약력");
