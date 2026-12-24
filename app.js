@@ -48,9 +48,15 @@
   // 프로그램
   $("when").textContent = `${dateText} ${C.start} ~ ${C.end}`;
   $("host").textContent = C.host ? `사회 ${C.host}` : "";
+  // "16:40 ~ 17:10"을 시작과 끝으로 나눔 (모바일에서 두 줄로 표시)
+  const timeEl = t => {
+    const [from, to] = t.split(" ~ "), e = el("span", "time", from);
+    e.append(el("i", "", ` ~ ${to}`));
+    return e;
+  };
   C.program.forEach(p => {
     const li = el("li", p.part ? "part" : p.rest ? "rest" : p.talk ? "talk" : "");
-    li.append(el("span", "time", p.time));
+    li.append(timeEl(p.time));
     if (p.part) { li.append(el("span", "", p.part)); $("list").append(li); return; }
     const body = el("div");
     body.append(el("h3", "", p.title));

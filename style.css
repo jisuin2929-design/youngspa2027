@@ -42,7 +42,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 .table{margin-top:18px;background:#fff;border:var(--line);border-radius:22px;overflow:hidden}
 .table li{display:grid;grid-template-columns:150px 1fr 270px;gap:6px 24px;align-items:center;padding:11px 24px}
 .table li+li{border-top:1px solid #b9cbe0}
-.time{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.time{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}.time i{font-style:normal}
 .table .part{background:var(--blue);color:#fff;font-size:19px;padding-block:10px;border:0}.table .part .time{color:#fff;font-size:15px;font-family:"Noto Sans KR",sans-serif;order:-1}
 .table .rest{background:#e6f4ff}
 .table h3{font-size:16.5px}.table .talk h3{font-size:22px}
@@ -130,8 +130,11 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
  .nav nav{display:none}.nav .logo img{height:26px}.nav{gap:12px}
  .hero{grid-template-columns:minmax(0,1fr);gap:26px}.say{text-align:center}.say .row{justify-content:center}.lead{margin-inline:auto}
  h1{font-size:clamp(36px,11.2vw,84px)}
- .table li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 18px}.table .part{display:flex;justify-content:space-between;align-items:center;gap:12px}.table .part .time{order:1}
- .who{margin-top:4px}.who b{display:inline;margin-right:8px}
+ .table li{grid-template-columns:58px minmax(0,1fr);gap:0 16px;align-items:start;padding:14px 16px}
+ .table .time{grid-row:1/3;font-size:17px;line-height:1.35}.table .time i{display:block;font-size:13.5px;font-weight:500;color:#46546e}
+ .table li>:not(.time){grid-column:2}.table h3{font-size:17px;line-height:1.35}.table .talk h3{font-size:20px;line-height:1.25}.table p{margin-top:3px;line-height:1.5}
+ .who{margin-top:8px;font-size:15px;line-height:1.55}.who b{display:inline;margin-right:7px;white-space:nowrap}.table .rest{align-items:center}.who .one{margin:0}.table .talk .who{padding-top:8px;border-top:1px dashed #b9cbe0}
+ .table .part{display:flex;justify-content:space-between;align-items:center;padding-block:8px}.table .part .time{order:1;font-size:15px}.table .part .time i{display:inline;font:inherit;color:inherit}
  .license{grid-template-columns:minmax(0,1fr)}.license>div{padding:22px 20px}.license>div+div{border-left:0;border-top:var(--line)}
  .two,.guard,.joinhead,.rooms{grid-template-columns:minmax(0,1fr)}
  .guardtext{padding-bottom:0}.guardart{width:min(300px,78%)}
