@@ -87,6 +87,21 @@
     });
   } else $("past").hidden = true;
 
+  // 후원사
+  (C.sponsors || []).forEach(s => {
+    const li = el("li"), box = el(s.url ? "a" : "span");
+    if (s.url) { box.href = s.url; box.target = "_blank"; box.rel = "noopener"; }
+    if (s.logo) {
+      const img = el("img");
+      img.src = s.logo; img.alt = s.name;
+      img.onerror = () => { box.textContent = s.name; };
+      box.append(img);
+    } else box.textContent = s.name;
+    li.append(box);
+    $("sponsors").querySelector("ul").append(li);
+    $("sponsors").hidden = false;
+  });
+
   // 오시는 길
   $("pname").textContent = C.place;
   $("paddr").textContent = C.address;

@@ -35,6 +35,12 @@ window.CONTENT = {
     { time: "20:30 ~ 21:00", title: "클로징", desc: "폐회, 만족도 조사 안내" }
   ],
 
+  /* 후원사: 로고 파일을 img/sponsors 폴더에 올리고 한 줄씩 추가하세요.
+     logo나 url은 비워도 됩니다. logo가 없으면 이름이 글자로 나옵니다. 목록이 비어 있으면 영역 전체가 숨겨집니다.
+     예) { name: "회사 이름", logo: "img/sponsors/company.png", url: "https://회사주소" }, */
+  sponsors: [
+  ],
+
   // 지난 세미나 (접어서 표시)
   past: {
     title: "2026년 세미나에서는 이런 이야기를 나눴어요",
