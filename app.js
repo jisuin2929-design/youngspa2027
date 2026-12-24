@@ -43,7 +43,8 @@
   fact("제공", C.gift);
 
   // 프로그램
-  $("when").textContent = `${dateText} ${C.start} ~ ${C.end}` + (C.host ? `, 사회 ${C.host}` : "");
+  $("when").textContent = `${dateText} ${C.start} ~ ${C.end}`;
+  $("host").textContent = C.host ? `사회 ${C.host}` : "";
   C.program.forEach(p => {
     const li = el("li", p.part ? "part" : p.rest ? "rest" : p.talk ? "talk" : "");
     li.append(el("span", "time", p.time));
