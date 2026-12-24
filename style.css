@@ -143,6 +143,7 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 .pickbtn.on{color:var(--ink);background:var(--yellow)}
 .pickbtn::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg)}.pickbtn[aria-expanded=true]::after{transform:translateY(-20%) rotate(225deg)}
 .schools{grid-template-columns:repeat(4,1fr);gap:6px;max-height:196px;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:#cdeaff;border:2px solid var(--ink);border-radius:14px}.schools span{min-height:36px;padding:2px;background:#fff;border-width:1.5px;border-radius:9px;font-size:16px}
+#grade .chips{grid-template-columns:repeat(5,1fr);gap:6px}
 .agree{padding-top:22px;border-top:1px solid #b9cbe0}.agree p:not(.err){margin-top:8px;font-size:15px}
 .agree .check{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;cursor:pointer}.check input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
 #send{width:100%;min-height:62px;margin-top:20px;font-size:24px}#send:disabled{opacity:.6;cursor:wait}#send~.hint{margin-top:14px;text-align:center}
