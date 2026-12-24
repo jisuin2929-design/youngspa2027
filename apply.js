@@ -6,7 +6,7 @@
   const ENTRY = { agree: "1884265043", name: "1212348438", phone: "1777370932", email: "543794376", who: "1238736983" };
   const WHO = {
     student: { label: "약학대학생 (26년도 졸업예정자)", answer: () => pick("school"), entry: "2128253407", page: 1, title: "출신학교" },
-    worker: { label: "근무약사(1~3년차)", answer: () => val("pharmacy"), entry: "1063433547", page: 2, title: "약국명과 지역" },
+    worker: { label: "근무약사(1~3년차)", answer: () => `${pick("year")} / ${val("pharmacy")}`, entry: "1063433547", page: 2, title: "근무 정보" },
     etc: { label: "기타", answer: () => pick("kind") === "재학생" ? `재학생 / ${pick("school2")} / ${pick("grade")}` : pick("kind") === "근무약사" ? `근무약사 / ${pick("years")}` : val("reason"), entry: "1934653135", page: 3, title: "기타" }
   };
   const SCHOOLS = ["가천대", "가톨릭대", "강원대", "경북대", "경상국립대", "경성대", "경희대", "계명대", "고려대", "단국대", "대구가톨릭대", "덕성여대", "동국대", "동덕여대", "목포대", "부산대", "삼육대", "서울대", "성균관대", "숙명여대", "순천대", "아주대", "연세대", "영남대", "우석대", "원광대", "이화여대", "인제대", "전남대", "전북대", "제주대", "조선대", "중앙대", "차의과대", "충남대", "충북대", "한양대", "기타(외국약대)"];
@@ -87,6 +87,7 @@
     email: () => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val("email")) ? "" : "이메일 주소를 확인해 주세요. 예) abcdef@naver.com",
     who: () => who() ? "" : "하나를 선택해 주세요.",
     school: () => who() !== "student" || pick("school") ? "" : "학교를 선택해 주세요.",
+    year: () => who() !== "worker" || pick("year") ? "" : "연차를 선택해 주세요.",
     pharmacy: () => who() !== "worker" || val("pharmacy") ? "" : "약국명과 지역을 입력해 주세요.",
     kind: () => who() !== "etc" || pick("kind") ? "" : "하나를 선택해 주세요.",
     school2: () => kind() !== "재학생" || pick("school2") ? "" : "학교를 선택해 주세요.",
