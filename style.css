@@ -12,7 +12,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 [hidden]{display:none!important}
 .band{padding:clamp(48px,6vw,88px) max(5vw,18px,calc((100vw - 1160px)/2))}
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px,calc((100vw - 1160px)/2));background:#fff;border-bottom:var(--line)}
-.nav .logo{margin-right:auto}.nav .logo img{width:auto;height:48px}
+.nav .logo{margin-right:auto}.nav .logo img{width:auto;height:42px}
 .nav nav{display:flex;gap:22px;font-weight:500;font-size:16px}.nav nav a{text-decoration:none;padding:10px 0}.nav nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;font-size:20px;color:var(--ink);background:var(--yellow);border:var(--line);border-radius:99px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
@@ -93,9 +93,9 @@ footer p{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{display:inline-flex;a
 dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);border-radius:22px;padding:28px;color:var(--ink)}dialog::backdrop{background:#14213d99}
 #bioname{font-size:26px}#biotext{white-space:pre-line;margin:14px 0 22px}
 
-@media(max-width:1080px){.nav{gap:14px}.nav .logo{flex:none}.nav .logo img{height:32px}.nav nav{gap:14px;font-size:15px;white-space:nowrap;overflow-x:auto}.two{grid-template-columns:1fr 1.2fr}}
+@media(max-width:1080px){.nav{gap:14px}.nav .logo{flex:none}.nav .logo img{height:28px}.nav nav{gap:14px;font-size:15px;white-space:nowrap;overflow-x:auto}.two{grid-template-columns:1fr 1.2fr}}
 @media(max-width:860px){
- .nav nav{display:none}.nav .logo img{height:30px}.nav{gap:12px}
+ .nav nav{display:none}.nav .logo img{height:26px}.nav{gap:12px}
  .hero{grid-template-columns:minmax(0,1fr);gap:26px}.say{text-align:center}.say .row{justify-content:center}.lead{margin-inline:auto}
  h1{font-size:clamp(36px,11.2vw,84px)}
  .table li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 18px}.table .part{display:flex;justify-content:space-between;align-items:center;gap:12px}.table .part .time{order:1}
