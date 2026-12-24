@@ -41,7 +41,7 @@ window.CONTENT = {
     { time: "16:30 ~ 16:40", title: "개회", desc: "오프닝 및 회장 인사말", speaker: "김위학", role: "서울특별시약사회 회장" },
     { part: "1부", time: "16:40 ~ 18:20" },
     { time: "16:40 ~ 17:10", title: "법률 실전 특강", desc: "근무 계약·노무, 조제 분쟁, 사기 사례", speaker: "김문관", role: "서울특별시약사회 사무국 국장 / 전문위원", talk: true, bio: "", file: "" },
-    { time: "17:10 ~ 17:40", title: "K뷰티 강연", desc: "", speaker: "김정은", role: "K-뷰티이사", talk: true, bio: "", file: "" },
+    { time: "17:10 ~ 17:40", title: "K뷰티 강연", desc: "", speaker: "김정은", people: [["김정은", "K-뷰티이사"]], talk: true, bio: "", file: "" },
     { time: "17:40 ~ 18:20", title: "AI 활용 강의", desc: "정보 검색, 복약지도 자료, 개인정보 유의", speaker: "김명규 교수", role: "이화여자대학교 약학대학", talk: true, bio: "", file: "" },
     { time: "18:20 ~ 18:40", title: "휴식", rest: true },
     { part: "2부", time: "18:40 ~ 20:30" },
