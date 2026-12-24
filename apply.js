@@ -106,6 +106,19 @@
   reveal();
 
   let sending = false;
+  // 모든 항목이 채워져야 신청하기 버튼이 켜짐. 버튼 아래에 남은 항목을 알려줌
+  const NAMES = { name: "성함", phone: "연락처", email: "이메일", who: "해당되는 내용", school: "출신학교", year: "연차", pharmacy: "약국명과 지역", kind: "기타 선택", school2: "학교", grade: "학년", years: "연차", reason: "직접입력", agree: "개인정보 동의" };
+  const ready = () => {
+    if (sending) return;
+    const left = Object.keys(RULES).filter(id => RULES[id]()).map(id => NAMES[id]);
+    const text = left.length ? `남은 항목: ${left.join(", ")}` : "";
+    $("send").disabled = !!left.length;
+    if ($("left").textContent !== text) $("left").textContent = text;
+  };
+  $("form").addEventListener("input", ready);
+  $("form").addEventListener("change", ready);
+  addEventListener("pageshow", () => { reveal(); ready(); });
+  ready();
   $("form").addEventListener("submit", async e => {
     e.preventDefault();
     if (sending) return;
