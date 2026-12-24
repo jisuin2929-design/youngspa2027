@@ -92,7 +92,7 @@
   let password = "", target = null;
   C.program.filter(p => p.talk).forEach(p => {
     const li = el("li"), info = el("div");
-    info.append(el("h3", "", p.title), el("p", "", p.speaker));
+    info.append(el("h3", "", p.title), el("p", "", p.short || p.speaker));
     li.append(info);
     if (!p.note && phase === "open" && p.file) {
       const b = el("button", "btn small", "자료 받기");

@@ -32,6 +32,7 @@ window.CONTENT = {
 
   /* 프로그램
      people: 연자가 여러 명일 때 한 줄에 한 명씩 표시. [["이름", "직함"], ...]
+     short: 강의자료 목록에 쓰는 짧은 직함. 비워 두면 speaker를 씀
      bio : 연자 약력. 넣으면 "연자 약력" 버튼이 생김. 줄바꿈은 \n
      file: 암호로 잠근 강의자료. 예) "files/law.lock"
            잠그지 않은 원본 PDF는 저장소에 올리지 마세요. tools/lock.html에서 잠근 파일만 올립니다.
@@ -40,12 +41,12 @@ window.CONTENT = {
     { time: "16:00 ~ 16:30", title: "접수", desc: "참석자 등록, 도시락 및 웰컴 키트 배부" },
     { time: "16:30 ~ 16:40", title: "개회", desc: "오프닝 및 회장 인사말", speaker: "김위학", role: "서울특별시약사회 회장" },
     { part: "1부", time: "16:40 ~ 18:20" },
-    { time: "16:40 ~ 17:10", title: "법률 실전 특강", desc: "근무 계약·노무, 조제 분쟁, 사기 사례", speaker: "김문관", role: "서울특별시약사회 사무국 국장 / 전문위원", talk: true, bio: "", file: "" },
-    { time: "17:10 ~ 17:40", title: "K뷰티 강연", desc: "", speaker: "김정은", people: [["김정은", "K-뷰티이사"]], talk: true, bio: "", file: "" },
+    { time: "16:40 ~ 17:10", title: "법률 실전 특강", desc: "근무 계약·노무, 조제 분쟁, 사기 사례", speaker: "김문관", short: "김문관 국장", role: "서울특별시약사회 사무국 국장 / 전문위원", talk: true, bio: "", file: "" },
+    { time: "17:10 ~ 17:40", title: "K뷰티 강연", desc: "", speaker: "김정은", short: "김정은 이사", people: [["김정은", "K-뷰티이사"]], talk: true, bio: "", file: "" },
     { time: "17:40 ~ 18:20", title: "AI 활용 강의", desc: "정보 검색, 복약지도 자료, 개인정보 유의", speaker: "김명규 교수", role: "이화여자대학교 약학대학", talk: true, bio: "", file: "" },
     { time: "18:20 ~ 18:40", title: "휴식", rest: true },
     { part: "2부", time: "18:40 ~ 20:30" },
-    { time: "18:40 ~ 19:10", title: "약사회 이야기", desc: "신상신고·연수교육, 청년약사 활동 소개", speaker: "이경희, 여인준", people: [["이경희", "약바로쓰기운동본부장"], ["여인준", "청년약사이사"]], talk: true, bio: "", file: "" },
+    { time: "18:40 ~ 19:10", title: "약사회 이야기", desc: "신상신고·연수교육, 청년약사 활동 소개", speaker: "이경희, 여인준", short: "이경희 본부장, 여인준 이사", people: [["이경희", "약바로쓰기운동본부장"], ["여인준", "청년약사이사"]], talk: true, bio: "", file: "" },
     { time: "19:10 ~ 20:30", title: "REAL 새내기약사", desc: "직속 선배가 전하는 실전 1년. 산업, 병원, 약국", speaker: "청년약사위원회", role: "", talk: true, bio: "", file: "" },
     { time: "20:30 ~ 21:00", title: "클로징", desc: "폐회, 만족도 조사 안내", speaker: "김병주, 지수인", people: [["김병주", "부회장"], ["지수인", "청년약사이사"]] }
   ],
