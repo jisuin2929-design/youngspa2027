@@ -8,5 +8,6 @@
 - 강의자료: `tools/lock.html`을 열어 PDF를 암호로 잠근 뒤 `.lock` 파일만 `files/`에 올리고, `content.js`의 `file`에 주소를 적습니다. 원본 PDF와 암호는 저장소에 올리지 마세요.
 - 후원사 로고: 파일은 `img/sponsors/`, 목록은 `content.js`의 `sponsors`
 - 회원 혜택, 신고 안내 문구: `index.html`
+- 로고: `img/logo-color.svg`(공식 CI 13번), `img/logo-white.svg`(03번). 색과 모양을 바꾸지 마세요.
 - 디자인: `style.css`
 - 카카오톡 썸네일: `img/og.png` (배포 주소가 정해지면 `index.html`의 `og:image` 주소를 맞춰 주세요)
