@@ -47,6 +47,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 .table .rest{background:#e6f4ff}
 .table h3{font-size:19px}.table .talk h3{font-size:25px}
 .who b{display:block}.who span,.table p{font-size:15.5px}
+.who .one{font-size:inherit}.who .one b{display:inline;margin-right:8px}
 .more{display:flex;gap:8px;margin-top:8px}
 .more>*{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
 .note{margin-top:14px;font-size:15px}

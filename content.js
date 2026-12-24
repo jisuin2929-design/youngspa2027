@@ -31,6 +31,7 @@ window.CONTENT = {
   chatUrl: "https://open.kakao.com/o/g8HoxAdi",
 
   /* 프로그램
+     people: 연자가 여러 명일 때 한 줄에 한 명씩 표시. [["이름", "직함"], ...]
      bio : 연자 약력. 넣으면 "연자 약력" 버튼이 생김. 줄바꿈은 \n
      file: 암호로 잠근 강의자료. 예) "files/law.lock"
            잠그지 않은 원본 PDF는 저장소에 올리지 마세요. tools/lock.html에서 잠근 파일만 올립니다.
@@ -44,8 +45,8 @@ window.CONTENT = {
     { time: "17:40 ~ 18:20", title: "AI 활용 강의", desc: "정보 검색, 복약지도 자료, 개인정보 유의", speaker: "김명규 교수", role: "이화여자대학교 약학대학", talk: true, bio: "", file: "" },
     { time: "18:20 ~ 18:40", title: "휴식", rest: true },
     { part: "2부", time: "18:40 ~ 20:30" },
-    { time: "18:40 ~ 19:10", title: "약사회 이야기", desc: "신상신고·연수교육, 청년약사 활동 소개", speaker: "이경희, 여인준", role: "약바로쓰기운동본부장, 청년약사이사", talk: true, bio: "", file: "" },
-    { time: "19:10 ~ 20:30", title: "REAL 새내기약사", desc: "직속 선배가 전하는 실전 1년. 약국(개국·근무), 산업, 병원", speaker: "청년약사위원회", role: "", talk: true, bio: "", file: "" },
+    { time: "18:40 ~ 19:10", title: "약사회 이야기", desc: "신상신고·연수교육, 청년약사 활동 소개", speaker: "이경희, 여인준", people: [["이경희", "약바로쓰기운동본부장"], ["여인준", "청년약사이사"]], talk: true, bio: "", file: "" },
+    { time: "19:10 ~ 20:30", title: "REAL 새내기약사", desc: "직속 선배가 전하는 실전 1년. 산업, 병원, 약국", speaker: "청년약사위원회", role: "", talk: true, bio: "", file: "" },
     { time: "20:30 ~ 21:00", title: "클로징", desc: "폐회, 만족도 조사 안내" }
   ],
 

@@ -65,8 +65,15 @@
     li.append(body);
     if (p.speaker) {
       const who = el("div", "who");
-      who.append(el("b", "", p.speaker));
-      if (p.role) who.append(el("span", "", p.role));
+      if (p.people) p.people.forEach(([name, role]) => {
+        const line = el("p", "one");
+        line.append(el("b", "", name), el("span", "", role));
+        who.append(line);
+      });
+      else {
+        who.append(el("b", "", p.speaker));
+        if (p.role) who.append(el("span", "", p.role));
+      }
       li.append(who);
     }
     $("list").append(li);
