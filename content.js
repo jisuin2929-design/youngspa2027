@@ -23,8 +23,9 @@ window.CONTENT = {
   formId: "1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA",
   // 모집 인원 (화면에 "선착순 150명"으로 표시. 인원이 차도 자동으로 닫히지 않으니 아래 applyClosed를 true로)
   capacity: 150,
-  // 신청 마감일(그날 밤 12시까지). 선착순으로 일찍 마감되면 applyClosed를 true로 바꾸세요
-  applyUntil: "2027-01-27",
+  // 신청 마감일. ""면 날짜 제한 없이 행사 전까지 받음. 예) "2027-01-27"
+  applyUntil: "",
+  // 선착순이 차면 true로 바꾸세요
   applyClosed: false,
   // 세미나 오픈채팅방 (당일 Q&A, 행사 진행)
   chatUrl: "https://open.kakao.com/o/g8HoxAdi",

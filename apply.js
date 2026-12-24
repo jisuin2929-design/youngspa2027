@@ -61,7 +61,8 @@
   row($("facts"), "장소", C.place);
   row($("facts"), "마감", [C.capacity && `선착순 ${C.capacity}명`, C.applyUntil && `늦어도 ${day(C.applyUntil).replace(/^\d+\. /, "")}까지`].filter(Boolean).join(", "));
 
-  const closed = () => C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime());
+  const limit = C.applyUntil ? `${C.applyUntil}T23:59:59+09:00` : C.date && `${C.date}T${C.end}:00+09:00`;
+  const closed = () => C.applyClosed || (limit && Date.now() > new Date(limit).getTime());
   const showClosed = () => { $("form").hidden = true; $("closed").hidden = false; };
   if (closed()) showClosed();
 
