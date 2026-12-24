@@ -3,6 +3,9 @@
 서울특별시약사회 청년약사위원회 새내기약사 세미나 안내 페이지입니다. 설치나 빌드 없이 `index.html`을 열면 됩니다.
 
 - 날짜, 시간표, 연자 약력, 강의록, 신청 링크: `content.js`
+- 메뉴 방식: `content.js`의 `layout` (`scroll` 또는 `pages`)
+- 작년 후기와 사진: `content.js`의 `reviews`, `photos`
+- 강의자료: `tools/lock.html`을 열어 PDF를 암호로 잠근 뒤 `.lock` 파일만 `files/`에 올리고, `content.js`의 `file`에 주소를 적습니다. 원본 PDF와 암호는 저장소에 올리지 마세요.
 - 후원사 로고: 파일은 `img/sponsors/`, 목록은 `content.js`의 `sponsors`
 - 회원 혜택, 신고 안내 문구: `index.html`
 - 디자인: `style.css`

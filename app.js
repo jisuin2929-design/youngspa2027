@@ -52,19 +52,11 @@
     const body = el("div");
     body.append(el("h3", "", p.title));
     if (p.desc) body.append(el("p", "", p.desc));
-    if (p.bio || p.file) {
-      const more = el("div", "more");
-      if (p.bio) {
-        const b = el("button", "", "연자 약력");
-        b.type = "button";
-        b.onclick = () => { $("bioname").textContent = p.speaker; $("biotext").textContent = p.bio; $("bio").showModal(); };
-        more.append(b);
-      }
-      if (p.file) {
-        const a = el("a", "", "강의록");
-        a.href = p.file; a.target = "_blank"; a.rel = "noopener";
-        more.append(a);
-      }
+    if (p.bio) {
+      const more = el("div", "more"), b = el("button", "", "연자 약력");
+      b.type = "button";
+      b.onclick = () => { $("bioname").textContent = p.speaker; $("biotext").textContent = p.bio; $("bio").showModal(); };
+      more.append(b);
       body.append(more);
     }
     li.append(body);
@@ -76,6 +68,71 @@
     }
     $("list").append(li);
   });
+
+  // 강의자료: 행사 당일 정해진 시간에만 받기 버튼을 보여줌
+  const M = C.materials, at = t => new Date(`${C.date}T${t}:00+09:00`).getTime();
+  const phase = !C.date || Date.now() < at(M.from) ? "before" : Date.now() > at(M.to) + 59999 ? "after" : "open";
+  $("mwhen").textContent = (C.date ? `${dateText} ${M.from}부터 ${M.to}까지, ` : "") + "현장에서 안내하는 암호를 입력하면 받을 수 있습니다.";
+  let password = "", target = null;
+  C.program.filter(p => p.talk).forEach(p => {
+    const li = el("li"), info = el("div");
+    info.append(el("h3", "", p.title), el("p", "", p.speaker));
+    li.append(info);
+    if (!p.note && phase === "open" && p.file) {
+      const b = el("button", "btn small", "자료 받기");
+      b.type = "button";
+      b.setAttribute("aria-label", `${p.title} 자료 받기`);
+      b.onclick = () => {
+        target = p;
+        $("lockname").textContent = p.title;
+        $("lockmsg").textContent = "";
+        $("pw").value = password;
+        $("lock").showModal();
+      };
+      li.append(b);
+    } else li.append(el("span", "state", p.note || { before: "당일 공개", open: "준비 중", after: "다운로드 종료" }[phase]));
+    $("mlist").append(li);
+  });
+  $("lockclose").onclick = () => $("lock").close();
+  $("lockform").onsubmit = async e => {
+    e.preventDefault();
+    const pw = $("pw").value.trim(), p = target;
+    $("lockgo").disabled = true;
+    $("lockmsg").textContent = "파일을 여는 중입니다.";
+    try {
+      const res = await fetch(p.file);
+      if (!res.ok) throw new Error("load");
+      const { name, data } = await Lock.open(await res.arrayBuffer(), pw);
+      password = pw;
+      const a = el("a");
+      a.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+      a.download = name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      $("lockmsg").textContent = "";
+      $("lock").close();
+    } catch (err) {
+      $("lockmsg").textContent = err.name === "OperationError" ? "암호가 맞지 않습니다. 다시 확인해 주세요." : "파일을 받지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    }
+    $("lockgo").disabled = false;
+  };
+
+  // 작년 후기
+  const R = $("reviews");
+  C.reviews.forEach(r => {
+    const li = el("li", "", r.text);
+    if (r.who) li.append(el("span", "", r.who));
+    R.querySelector("ul").append(li);
+  });
+  C.photos.forEach(f => {
+    const img = el("img");
+    img.src = f.src; img.alt = f.alt || ""; img.loading = "lazy";
+    R.querySelector(".photos").append(img);
+  });
+  if (C.reviews.length || C.photos.length) {
+    R.hidden = false;
+    document.querySelector('.nav a[href="#reviews"]').hidden = false;
+  }
 
   // 지난 세미나
   if (C.past && C.past.items.length) {
@@ -110,4 +167,21 @@
   $("kakao").href = `https://map.kakao.com/?q=${q}`;
   $("tel").textContent = C.tel;
   $("tel").href = "tel:" + C.tel.replace(/\D/g, "");
+
+  // 메뉴 방식: 주소 뒤에 ?pages 또는 ?scroll을 붙이면 설정과 상관없이 비교해 볼 수 있음
+  const mode = /[?&](pages|scroll)\b/.exec(location.search);
+  if ((mode ? mode[1] : C.layout) === "pages") {
+    document.documentElement.classList.add("pages");
+    const show = () => {
+      const id = location.hash.slice(1);
+      const view = document.querySelector(`[data-view="${CSS.escape(id)}"]`) ? id : "top";
+      document.querySelectorAll("[data-view]").forEach(n => n.classList.toggle("on", n.dataset.view === view));
+      document.querySelectorAll(".nav nav a").forEach(a => {
+        if (a.hash === "#" + view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      scrollTo({ top: 0, behavior: "instant" });
+    };
+    addEventListener("hashchange", show);
+    show();
+  }
 }

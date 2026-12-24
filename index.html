@@ -18,13 +18,13 @@
 </head>
 <body>
 <header class="nav">
-  <a href="#top" class="logo"><img src="img/logo-color.png" alt="서울특별시약사회" width="165" height="40"></a>
-  <nav aria-label="페이지 메뉴"><a href="#program">프로그램</a><a href="#place">오시는 길</a><a href="#start">첫해 체크</a><a href="#benefit">회원 혜택</a></nav>
+  <a href="#top" class="logo"><img src="img/logo-color.png" alt="서울특별시약사회" width="250" height="50"></a>
+  <nav aria-label="페이지 메뉴"><a href="#program">프로그램</a><a href="#materials">강의자료</a><a href="#place">오시는 길</a><a href="#start">첫해 체크</a><a href="#benefit">회원 혜택</a><a href="#reviews" hidden>작년 후기</a></nav>
   <a class="btn small" data-link="applyUrl">참가 신청</a>
 </header>
 
-<main id="top">
-<section class="hero band">
+<main>
+<section class="hero band" id="top" data-view="top">
   <div class="say">
     <h1><span>2027</span> 새내기약사 세미나</h1>
     <p class="name">약사는 처음이지? <span>우리도 처음이었어!</span></p>
@@ -42,7 +42,7 @@
   </div>
 </section>
 
-<section class="band yellow" id="program">
+<section class="band yellow" id="program" data-view="program">
   <h2>프로그램</h2>
   <div class="sub"><p id="when"></p><p id="host"></p></div>
   <ol class="table" id="list"></ol>
@@ -50,14 +50,39 @@
   <details id="past"><summary></summary><ul></ul></details>
 </section>
 
-<section class="band two" id="place">
+<section class="band" id="materials" data-view="materials">
+  <h2>강의자료</h2>
+  <p class="big">세미나 당일에 내려받을 수 있어요</p>
+  <p id="mwhen"></p>
+  <ul class="files" id="mlist"></ul>
+</section>
+
+<section class="band sky" id="reviews" data-view="reviews" hidden>
+  <h2>작년 세미나, 이런 점이 좋았어요</h2>
+  <ul class="quotes"></ul>
+  <div class="photos"></div>
+</section>
+
+<section class="band two" id="place" data-view="place">
   <div><h2>오시는 길</h2><p class="big" id="pname"></p><p id="paddr"></p>
+    <ul class="ways"><li><b>2호선 방배역 1번 출구</b>서울고등학교 방향 도보 약 7분</li><li><b>3호선 남부터미널역 5번 출구</b>방배역 방향 도보 약 15분</li><li><b>버스</b>350, 461, 641, 4319, 서초22</li></ul>
     <div class="row"><a class="btn white" id="naver" target="_blank" rel="noopener">네이버 지도</a><a class="btn white" id="kakao" target="_blank" rel="noopener">카카오맵</a></div></div>
+  <figure class="map"><svg viewBox="0 0 400 270" role="img" aria-label="약도: 효령로를 따라 방배역에서 동쪽으로 약 7분, 남부터미널역에서 서쪽으로 약 15분 걸으면 서울고등학교 건너편에 대한약사회관이 있습니다.">
+    <path d="M52 0V270M348 0V270" stroke="#fff" stroke-width="20"/><path d="M0 140H400" stroke="#fff" stroke-width="34"/>
+    <path d="M52 140H164M348 140H164" stroke="#f0524b" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+    <rect x="104" y="26" width="140" height="78" rx="12" fill="#fff" stroke="#14213d" stroke-width="3"/><text x="174" y="71">서울고등학교</text>
+    <path d="M164 142v34" stroke="#f0524b" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <rect x="100" y="178" width="148" height="70" rx="12" fill="#fff07a" stroke="#14213d" stroke-width="4"/><text x="174" y="209" class="t">대한약사회관</text><text x="174" y="233">4층 강당</text>
+    <g stroke="#14213d" stroke-width="3"><circle cx="52" cy="140" r="19" fill="#00a84d"/><circle cx="348" cy="140" r="19" fill="#ef7c1c"/></g>
+    <g class="n"><text x="52" y="147">2</text><text x="348" y="147">3</text></g>
+    <text x="52" y="184">방배역</text><text x="52" y="204" class="s">1번 출구</text><text x="334" y="184">남부터미널역</text><text x="334" y="204" class="s">5번 출구</text>
+    <text x="106" y="128" class="s">7분</text><text x="286" y="128" class="s">15분</text>
+  </svg><figcaption>약도는 실제 거리 비율과 다릅니다.</figcaption></figure>
   <div><h2>문의</h2><p class="big"><a id="tel"></a></p><p>서울특별시약사회</p>
     <div class="row"><a class="btn white" data-link="chatUrl">카카오톡 채팅방</a></div></div>
 </section>
 
-<section class="band sky" id="start">
+<section class="band sky" id="start" data-view="start">
   <h2>새내기 약사님, 이것만은 꼭 챙기세요</h2>
   <ol class="steps">
     <li><h3>면허증 수령</h3><p>보건복지부 면허 발급 확인</p></li>
@@ -77,7 +102,16 @@
   <div class="onestop"><p>대한약사회 통합 시스템(KPA-Pass)에서 <b>회원신고를 하면 면허신고까지</b> 한 번에 처리됩니다.</p><a class="btn" href="https://license.kpanet.or.kr/" target="_blank" rel="noopener">통합 신고센터 가기</a></div>
 </section>
 
-<section class="band blue" id="benefit">
+<section class="band" id="benefit" data-view="benefit">
+  <h2>약사회는 당신의 가장 강력한 방패입니다</h2>
+  <p class="sub1">개인이 해결하기 힘든 거대한 파도 앞에서 우리는 함께 목소리를 냅니다.</p>
+  <ul class="six pair">
+    <li><h3>흔들리지 않는 직능 수호</h3><p>약사법 개정, 한약사 문제 등 약사의 생존권과 직결된 정책 현안에 대해 정부와 국회에 강력한 목소리를 냅니다.</p></li>
+    <li><h3>청년의 시선으로 정책 참여</h3><p>2030 약사들의 현실적인 고충을 정책에 반영해, 우리가 일할 미래 환경을 직접 바꿔 나갑니다.</p></li>
+  </ul>
+</section>
+
+<section class="band blue" data-view="benefit">
   <h2>회비가 아깝지 않은 회원 혜택 6가지</h2>
   <ul class="six">
     <li><h3>배상책임보험</h3><p>조제 과오 등 사고가 나면 ‘약사전문인 배상책임보험’으로 사고 처리 대행과 배상을 지원합니다. 자동 가입됩니다.</p></li>
@@ -89,14 +123,16 @@
   </ul>
 </section>
 
-<section class="band join">
+<section class="band join" data-view="benefit">
   <div><h2>청년 약사들의 놀이터, 서울시 청년약사위원회</h2>
-  <p>부담스러운 면접이나 의무 활동은 없습니다. “이 처방 괜찮을까요?” 궁금할 때 바로 물어보고, 타운홀 미팅과 번개 모임에서 또래 약사들을 만나 보세요.</p>
+  <p class="big">약사로서의 첫 시작, 혼자가 아닌 우리로!</p>
+  <p>부담스러운 면접이나 의무 활동은 없습니다. 같은 고민을 하는 또래 약사들과 즐겁게 소통하고 싶다면 언제든 놀러 오세요.</p>
+  <dl><dt>실시간 소통</dt><dd>“이 처방 괜찮을까요?” 궁금할 때 바로 물어보는 선배들의 꿀팁 공유방</dd><dt>끈끈한 네트워킹</dt><dd>청년약사 행사, 타운홀 미팅, 번개 모임으로 만드는 평생 인맥</dd></dl>
   <div class="row"><a class="btn" data-link="chatUrl">오픈채팅방 입장하기</a></div></div>
   <img src="img/sheep.svg" alt="" width="400" height="330" loading="lazy">
 </section>
 
-<section class="band sponsors" id="sponsors" hidden>
+<section class="band sponsors" id="sponsors" data-view="top" hidden>
   <h2>후원해 주신 곳</h2>
   <ul></ul>
 </section>
@@ -105,12 +141,17 @@
 <footer class="band">
   <img src="img/logo-white.png" alt="서울특별시약사회" width="146" height="66">
   <p><a href="https://www.spa.or.kr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 11.6l1.6 1.8L4.500 12.200V21.500h5.500v-6h4v6h5.500v-9.300l1.400 1.200 1.600-1.800z"/></svg>홈페이지</a><a href="https://www.instagram.com/spa_official2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>인스타그램</a><a href="https://youtube.com/@seoulsiyak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>유튜브</a></p>
+  <p class="cheer">새내기 약사님들의 힘찬 출발을 응원합니다. 본 세미나는 서울특별시약사회 청년약사위원회와 함께합니다.</p>
   <small>© 2027 Seoul Pharmaceutical Association</small>
 </footer>
 
 <dialog id="bio" aria-labelledby="bioname"><h3 id="bioname"></h3><p id="biotext"></p><form method="dialog"><button class="btn" id="bioclose">닫기</button></form></dialog>
+<dialog id="lock" aria-labelledby="lockname"><h3 id="lockname"></h3>
+  <form id="lockform"><label for="pw">세미나 현장에서 안내받은 암호를 입력해 주세요.</label><input id="pw" type="password" autocomplete="off" required><p id="lockmsg" role="status"></p>
+  <div class="row"><button class="btn" id="lockgo">내려받기</button><button class="btn white" type="button" id="lockclose">닫기</button></div></form></dialog>
 <noscript><p class="band">일정을 보려면 자바스크립트를 켜 주세요. 문의 02-581-1001</p></noscript>
 <script src="content.js"></script>
+<script src="lock.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
