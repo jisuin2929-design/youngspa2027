@@ -223,3 +223,4 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 mark{padding:1px 4px;color:#c9302a;font-weight:800;background:linear-gradient(transparent 55%,var(--yellow) 55%)}
 @media(max-width:860px){.table .solo>div{grid-row:1/3;align-self:center}.who .one b{margin-right:5px}}
 @media(min-width:350px) and (max-width:480px){.rooms .notice{padding-inline:8px!important;font-size:min(12px,calc((50vw - 47px)/12.7))!important;letter-spacing:-.03em}.notice span{display:block;white-space:nowrap}.notice mark{padding-inline:1px}}
+@media(max-width:860px){footer>:is(p,img){margin-inline:auto}footer>p{flex:1 0 100%;justify-content:center;text-align:center;text-wrap:balance}}
