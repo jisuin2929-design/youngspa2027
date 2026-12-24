@@ -16,9 +16,9 @@ window.CONTENT = {
 
   // 링크
   // 신청 버튼 주소. 신청 페이지를 쓰려면 "apply.html", 구글폼을 바로 열려면 구글폼 주소
-  applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA/viewform",
+  applyUrl: "apply.html",
   // 구글폼에서 로그인 없이 응답을 받도록 바꾼 뒤 true로 바꾸세요. false면 apply.html에서 신청을 보내지 않습니다
-  formReady: false,
+  formReady: true,
   // 신청서가 전달되는 구글폼
   formId: "1FAIpQLSc6mKDTpGz-LzmfVpZOiND8hhEu92lvTnsPnIEhJu4r1iUfXA",
   // 모집 인원 (화면에 "선착순 150명"으로 표시. 인원이 차도 자동으로 닫히지 않으니 아래 applyClosed를 true로)
