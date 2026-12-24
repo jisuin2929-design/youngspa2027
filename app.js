@@ -75,7 +75,7 @@
   // 강의자료: 행사 당일 정해진 시간에만 받기 버튼을 보여줌
   const M = C.materials, at = t => new Date(`${C.date}T${t}:00+09:00`).getTime();
   const phase = !C.date || Date.now() < at(M.from) ? "before" : Date.now() > at(M.to) + 59999 ? "after" : "open";
-  $("mwhen").textContent = (C.date ? `${dateText} ${M.from}부터 ${M.to}까지, ` : "") + "현장에서 안내하는 암호를 입력하면 받을 수 있습니다.";
+  $("mwhen").textContent = C.date ? `${dateText} ${M.from}부터 ${M.to}까지` : "";
   let password = "", target = null;
   C.program.filter(p => p.talk).forEach(p => {
     const li = el("li"), info = el("div");
