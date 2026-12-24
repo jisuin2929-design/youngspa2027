@@ -217,3 +217,6 @@ fieldset[data-bad]{border:0}#who[data-bad] .picks span,[data-bad] .chips span,[d
 @media(max-width:480px){.chips span{font-size:16px}.schools{grid-template-columns:repeat(3,1fr);padding:8px}.schools span{font-size:15px;padding-inline:2px}.sheet{box-shadow:none}.picks{grid-template-columns:1fr}.picks span{padding:10px 16px}}
 @media(max-width:480px){.applypage .nav .logo{flex:0 1 180px}.applypage .nav .logo img{width:100%;height:auto}.info{min-height:44px;padding:6px 14px;font-size:16px;box-shadow:0 3px 0 var(--ink)}}
 @media(max-width:860px){.made{text-align:left}}
+/* PC: 개인정보 동의 문구가 세 줄에 들어가는 신청서 폭 */
+@media(min-width:1100px){.apply{grid-template-columns:minmax(0,1fr) 670px;gap:40px}}
+@media(min-width:1100px) and (max-width:1299px){.intro h1{font-size:4vw}}
