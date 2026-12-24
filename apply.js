@@ -11,6 +11,9 @@
   };
   const SCHOOLS = ["가천대", "가톨릭대", "강원대", "경북대", "경상국립대", "경성대", "경희대", "계명대", "고려대", "단국대", "대구가톨릭대", "덕성여대", "동국대", "동덕여대", "목포대", "부산대", "삼육대", "서울대", "성균관대", "숙명여대", "순천대", "아주대", "연세대", "영남대", "우석대", "원광대", "이화여대", "인제대", "전남대", "전북대", "제주대", "조선대", "중앙대", "차의과대", "충남대", "충북대", "한양대", "기타(외국약대)"];
 
+  // 졸업예정자가 학교를 고르면 화면에 보여주는 문구. 구글폼에는 학교 이름만 보냄
+  const senior = s => s.startsWith("기타") ? `${s} 예비약사` : `${s} 6학년 예비약사`;
+
   // 학교 선택창: 버튼을 누르면 학교 목록이 펼쳐짐
   ["school", "school2"].forEach(id => {
     const box = $(id).querySelector(".picker"), open = document.createElement("button"), list = document.createElement("div");
@@ -34,7 +37,7 @@
       toggle(list.hidden);
       if (!list.hidden) (list.querySelector(":checked") || list.querySelector("input")).focus({ preventScroll: true });
     });
-    list.addEventListener("change", e => { open.textContent = e.target.value; open.classList.add("on"); });
+    list.addEventListener("change", e => { open.textContent = id === "school" ? senior(e.target.value) : e.target.value; open.classList.add("on"); });
     // 마우스나 손가락으로 고르면 닫고, 방향키로 옮길 때는 열어 둠
     let pressed = false;
     list.addEventListener("pointerdown", () => { pressed = true; });
@@ -139,7 +142,7 @@
       row($("sum"), "성함", val("name"));
       row($("sum"), "연락처", phone());
       row($("sum"), "이메일", val("email"));
-      row($("sum"), w.title, w.answer());
+      row($("sum"), w.title, who() === "student" ? senior(w.answer()) : w.answer());
       $("form").hidden = true;
       $("done").hidden = false;
       $("done").focus({ preventScroll: true });

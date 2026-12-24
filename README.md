@@ -10,4 +10,4 @@
 - 회원 혜택, 신고 안내 문구: `index.html`
 - 로고: `img/logo-color.svg`(공식 CI 13번), `img/logo-white.svg`(03번). 색과 모양을 바꾸지 마세요.
 - 디자인: `style.css`
-- 카카오톡 썸네일: `img/og.png` (배포 주소가 정해지면 `index.html`의 `og:image` 주소를 맞춰 주세요)
+- 카카오톡 썸네일: 홈페이지 `img/og-2.png`, 신청 페이지 `img/og-apply-3.png`. 그림을 바꿀 때는 파일 이름도 바꾸고 각 html의 `og:image`를 맞춰 주세요
