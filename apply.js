@@ -70,7 +70,8 @@
   const who = () => pick("who");
   const kind = () => who() === "etc" ? pick("kind") : "";
   const val = id => $(id).value.trim();
-  const phone = () => val("phone").replace(/[\s-]/g, "");
+  // 010-0000-0000, 010 0000 0000, +82 10-0000-0000 모두 01000000000으로 바꿈
+  const phone = () => val("phone").replace(/[^\d+]/g, "").replace(/^\+?820?(?=1)/, "0");
   const reveal = () => {
     document.querySelectorAll("[data-for]").forEach(d => { d.hidden = d.dataset.for !== who(); });
     document.querySelectorAll("[data-kind]").forEach(d => { d.hidden = d.dataset.kind !== kind(); });
@@ -84,7 +85,7 @@
   }
   const RULES = {
     name: () => val("name") ? "" : "성함을 입력해 주세요.",
-    phone: () => /^01[016789]\d{7,8}$/.test(phone()) ? "" : "휴대폰 번호를 숫자로 입력해 주세요. 예) 01012345678",
+    phone: () => /^01[016789]\d{7,8}$/.test(phone()) ? "" : "휴대폰 번호를 확인해 주세요. 예) 01012345678",
     email: () => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val("email")) ? "" : "이메일 주소를 확인해 주세요. 예) abcdef@naver.com",
     who: () => who() ? "" : "하나를 선택해 주세요.",
     school: () => who() !== "student" || pick("school") ? "" : "학교를 선택해 주세요.",
@@ -97,6 +98,7 @@
     reason: () => kind() !== "직접입력" || val("reason") ? "" : "내용을 입력해 주세요.",
     agree: () => $("agree").checked ? "" : "동의해 주셔야 신청할 수 있습니다."
   };
+  $("phone").addEventListener("change", () => { $("phone").value = phone(); });
   Object.keys(RULES).forEach(id => $(id).addEventListener("change", () => { reveal(); mark(id, RULES[id]()); }));
   reveal();
 
