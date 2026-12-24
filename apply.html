@@ -45,15 +45,22 @@
         <div class="picks">
           <label><input type="radio" name="who" value="student"><span><b>약학대학생</b>26년도 졸업예정자</span></label>
           <label><input type="radio" name="who" value="worker"><span><b>근무약사</b>1~3년차</span></label>
-          <label><input type="radio" name="who" value="etc"><span><b>기타</b>직접 입력</span></label>
+          <label><input type="radio" name="who" value="etc"><span><b>기타</b>재학생, 근무약사, 직접입력</span></label>
         </div><p class="err" id="who-e"></p></fieldset>
 
-      <div class="field more1" data-for="student" hidden><label for="school">출신학교</label>
-        <select id="school" aria-describedby="school-e"><option value="">학교를 선택해 주세요</option></select><p class="err" id="school-e"></p></div>
-      <div class="field more1" data-for="worker" hidden><label for="pharmacy">근무 또는 개국한 약국명과 지역</label>
+      <fieldset class="field" data-for="student" id="school" hidden aria-describedby="school-e"><legend>출신학교</legend><div class="picker"></div><p class="err" id="school-e"></p></fieldset>
+      <div class="field" data-for="worker" hidden><label for="pharmacy">근무 또는 개국한 약국명과 지역</label>
         <input id="pharmacy" type="text" maxlength="100" placeholder="ooo약국 / oo구" aria-describedby="pharmacy-e"><p class="err" id="pharmacy-e"></p></div>
-      <div class="field more1" data-for="etc" hidden><label for="reason">기타 사유</label>
-        <input id="reason" type="text" maxlength="100" aria-describedby="reason-e"><p class="err" id="reason-e"></p></div>
+
+      <fieldset class="field" data-for="etc" id="kind" hidden aria-describedby="kind-e"><legend>기타 중 어디에 해당되시나요?</legend>
+        <div class="chips"><label><input type="radio" name="kind" value="재학생"><span>재학생</span></label><label><input type="radio" name="kind" value="근무약사"><span>근무약사</span></label><label><input type="radio" name="kind" value="직접입력"><span>직접입력</span></label></div><p class="err" id="kind-e"></p></fieldset>
+      <fieldset class="field" data-kind="재학생" id="school2" hidden aria-describedby="school2-e"><legend>학교</legend><div class="picker"></div><p class="err" id="school2-e"></p></fieldset>
+      <fieldset class="field" data-kind="재학생" id="grade" hidden aria-describedby="grade-e"><legend>학년</legend>
+        <div class="chips"><label><input type="radio" name="grade" value="1학년"><span>1학년</span></label><label><input type="radio" name="grade" value="2학년"><span>2학년</span></label><label><input type="radio" name="grade" value="3학년"><span>3학년</span></label><label><input type="radio" name="grade" value="4학년"><span>4학년</span></label><label><input type="radio" name="grade" value="5학년"><span>5학년</span></label><label><input type="radio" name="grade" value="6학년"><span>6학년</span></label></div><p class="err" id="grade-e"></p></fieldset>
+      <fieldset class="field" data-kind="근무약사" id="years" hidden aria-describedby="years-e"><legend>연차</legend>
+        <div class="chips"><label><input type="radio" name="years" value="4~5년차"><span>4~5년차</span></label><label><input type="radio" name="years" value="6~10년차"><span>6~10년차</span></label><label><input type="radio" name="years" value="10년차 이상"><span>10년차 이상</span></label></div><p class="err" id="years-e"></p></fieldset>
+      <div class="field" data-kind="직접입력" hidden><label for="reason">직접입력</label>
+        <input id="reason" type="text" maxlength="100" placeholder="해당되는 내용을 적어 주세요" aria-describedby="reason-e"><p class="err" id="reason-e"></p></div>
 
       <div class="field agree"><h3>개인정보 수집·활용 동의</h3>
         <p>「개인정보보호법」 및 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 따라 본인은 새내기 설명회 참가 신청과 참여 결과 수신을 위하여 본인의 개인정보를 수집 및 이용하는 것에 동의합니다.</p>
